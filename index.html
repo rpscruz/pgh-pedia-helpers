@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedia Tools and Calculators</title>
+    <style>
+        /* Design Tokens - Matched to Tool Screenshots */
+        :root {
+            --bg-page: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border-subtle: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+
+            /* TCB / CCHD Rounds - Deeper Indigo/Blue */
+            --amber-500: #4f46e5;
+            --amber-600: #4338ca;
+            --amber-700: #3730a3;
+            --amber-200: #c7d2fe;
+            --amber-ring: rgba(79, 70, 229, 0.24);
+
+            /* Pedia Monits - Soft Sky/Light Blue */
+            --teal-500: #38bdf8;
+            --teal-600: #0ea5e9;
+            --teal-700: #0284c7;
+            --teal-200: #bae6fd;
+            --teal-ring: rgba(56, 189, 248, 0.28);
+
+            /* WHO Growth Charter - Soft Rose/Pink */
+            --rose-500: #f472b6;
+            --rose-600: #db2777;
+            --rose-700: #be185d;
+            --rose-200: #fce7f3;
+            --rose-ring: rgba(244, 114, 182, 0.28);
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 9999px;
+
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: #1e293b;
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            padding: 20px 16px;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .page-header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Top Pill Bar (Direct Links) */
+        .pill-bar {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+        }
+
+        .pill-bar-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-right: 4px;
+        }
+
+        .top-pill {
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+        }
+
+        .top-pill:active {
+            transform: scale(0.98);
+        }
+
+        .pill-amber { background-color: var(--amber-500); }
+        .pill-amber:hover { background-color: var(--amber-600); }
+        .pill-amber.active {
+            box-shadow: 0 0 0 3px var(--amber-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .pill-teal { background-color: var(--teal-500); }
+        .pill-teal:hover { background-color: var(--teal-600); }
+        .pill-teal.active {
+            box-shadow: 0 0 0 3px var(--teal-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .pill-rose { background-color: var(--rose-500); }
+        .pill-rose:hover { background-color: var(--rose-600); }
+        .pill-rose.active {
+            box-shadow: 0 0 0 3px var(--rose-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Compact 3-Column Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            background-color: #ffffff;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+            transition: box-shadow 0.15s ease, transform 0.12s ease;
+        }
+
+        .gallery-card:hover {
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+
+        .gallery-card:active {
+            transform: scale(0.99);
+        }
+
+        .card-amber { border-color: var(--amber-500); }
+        .card-amber.active {
+            box-shadow: 0 0 0 4px var(--amber-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-teal { border-color: var(--teal-500); }
+        .card-teal.active {
+            box-shadow: 0 0 0 4px var(--teal-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-rose { border-color: var(--rose-500); }
+        .card-rose.active {
+            box-shadow: 0 0 0 4px var(--rose-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-banner {
+            color: #ffffff;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            width: 100%;
+        }
+
+        .banner-amber { background-color: var(--amber-500); }
+        .banner-teal { background-color: var(--teal-500); }
+        .banner-rose { background-color: var(--rose-500); }
+
+        .card-body {
+            padding: 10px 12px 9px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+        }
+
+        /* Minimal Schematic Previews */
+        .schematic-form {
+            width: 100%;
+            max-width: 110px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .schem-bar {
+            height: 6px;
+            border-radius: 3px;
+            background-color: #e2e8f0;
+            width: 100%;
+        }
+
+        .schem-bar.short { width: 76%; }
+        .schem-bar.amber { background-color: var(--amber-200); }
+        .schem-bar.teal { background-color: var(--teal-200); }
+
+        .schem-btn-amber {
+            height: 11px;
+            width: 60px;
+            border-radius: 3px;
+            background-color: var(--amber-500);
+            margin-top: 2px;
+        }
+
+        .schematic-doc {
+            width: 100%;
+            max-width: 110px;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+
+        /* Mini Growth Chart Schematic */
+        .schematic-chart {
+            width: 100%;
+            max-width: 96px;
+            height: 28px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+            padding-bottom: 2px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .chart-col {
+            width: 10px;
+            border-radius: 2px 2px 0 0;
+            background-color: var(--rose-200);
+        }
+
+        .chart-col.tall {
+            background-color: var(--rose-500);
+        }
+
+        .card-slug {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .card-credit {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Live Preview Container */
+        .preview-panel {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-toolbar {
+            padding: 10px 16px;
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .preview-info {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 200px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+            background-color: var(--amber-500);
+        }
+        .status-dot.amber { background-color: var(--amber-500); }
+        .status-dot.teal { background-color: var(--teal-500); }
+        .status-dot.rose { background-color: var(--rose-500); }
+
+        .preview-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .preview-url {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-credit {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .preview-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            background-color: #ffffff;
+            color: #334155;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--amber-600);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-primary.amber { background-color: var(--amber-600); }
+        .btn-primary.amber:hover { background-color: var(--amber-700); }
+
+        .btn-primary.teal { background-color: var(--teal-600); }
+        .btn-primary.teal:hover { background-color: var(--teal-700); }
+
+        .btn-primary.rose { background-color: var(--rose-600); }
+        .btn-primary.rose:hover { background-color: var(--rose-700); }
+
+        .preview-frame {
+            width: 100%;
+            height: 62vh;
+            min-height: 440px;
+            border: none;
+            background-color: #ffffff;
+            display: block;
+        }
+
+        .fallback-bar {
+            padding: 8px 16px;
+            background-color: var(--bg-subtle);
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .fallback-bar a {
+            color: var(--teal-600);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .fallback-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .pill-bar {
+                justify-content: center;
+            }
+            .preview-url {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- 1. Centered Title & Dot-Separated Subtitle -->
+        <header class="page-header">
+            <h1>Pedia Tools and Calculators</h1>
+            <p>TCB / CCHD Rounds &middot; Pedia Monits &middot; WHO Growth Charter</p>
+        </header>
+
+        <!-- 2. Compact Rounded Pill Bar (Direct Links) -->
+        <nav aria-label="Quick Select Bar" class="pill-bar">
+            <span class="pill-bar-label">Pages</span>
+            <a href="https://rpscruz.github.io/tcb-cchd-rounds/" target="_blank" rel="noopener noreferrer" data-pill="tcb-cchd" class="top-pill pill-amber active">
+                tcb-cchd-rounds
+            </a>
+            <a href="https://rpscruz.github.io/pedia-monits/" target="_blank" rel="noopener noreferrer" data-pill="pedia-monits" class="top-pill pill-teal">
+                pedia-monits
+            </a>
+            <a href="https://rpscruz.github.io/growth-charter/" target="_blank" rel="noopener noreferrer" data-pill="growth-charter" class="top-pill pill-rose">
+                growth-charter
+            </a>
+        </nav>
+
+        <!-- 3. Compact 3-Column Color-Coded Gallery -->
+        <section aria-label="Tools Gallery" class="gallery-grid">
+
+            <!-- Card 1: TCB / CCHD Rounds (Amber) -->
+            <button type="button" data-card="tcb-cchd" class="gallery-card card-amber active">
+                <div class="card-banner banner-amber">TCB / CCHD Rounds</div>
+                <div class="card-body">
+                    <div class="schematic-form" aria-hidden="true">
+                        <div class="schem-bar amber"></div>
+                        <div class="schem-bar short"></div>
+                        <div class="schem-btn-amber"></div>
+                    </div>
+                    <span class="card-slug">tcb-cchd-rounds/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 2: Pedia Monits (Teal) -->
+            <button type="button" data-card="pedia-monits" class="gallery-card card-teal">
+                <div class="card-banner banner-teal">Pedia Monits</div>
+                <div class="card-body">
+                    <div class="schematic-doc" aria-hidden="true">
+                        <div class="schem-bar teal"></div>
+                        <div class="schem-bar short"></div>
+                    </div>
+                    <span class="card-slug">pedia-monits/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 3: WHO Growth Charter (Rose/Pink) -->
+            <button type="button" data-card="growth-charter" class="gallery-card card-rose">
+                <div class="card-banner banner-rose">WHO Growth Charter</div>
+                <div class="card-body">
+                    <div class="schematic-chart" aria-hidden="true">
+                        <div class="chart-col" style="height: 10px;"></div>
+                        <div class="chart-col" style="height: 16px;"></div>
+                        <div class="chart-col" style="height: 20px;"></div>
+                        <div class="chart-col tall" style="height: 26px;"></div>
+                    </div>
+                    <span class="card-slug">growth-charter/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+        </section>
+
+        <!-- 4. Always-Visible Live Preview Container -->
+        <section aria-label="Live Page Preview" class="preview-panel">
+            <div class="preview-toolbar">
+                <div class="preview-info">
+                    <span id="selected-dot" class="status-dot amber"></span>
+                    <span id="selected-title" class="preview-title">TCB / CCHD Rounds</span>
+                    <span id="selected-credit" class="preview-credit">by rpscruz</span>
+                    <span id="selected-url" class="preview-url">https://rpscruz.github.io/tcb-cchd-rounds/</span>
+                </div>
+                <div class="preview-actions">
+                    <button id="copy-btn" type="button" class="btn-secondary">Copy Link</button>
+                    <a id="open-btn" href="https://rpscruz.github.io/tcb-cchd-rounds/" target="_blank" rel="noopener noreferrer" class="btn-primary amber">
+                        <span>Open Page</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <iframe
+                id="live-frame"
+                src="https://rpscruz.github.io/tcb-cchd-rounds/"
+                title="Live Page Preview"
+                class="preview-frame"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+            </iframe>
+
+            <div class="fallback-bar">
+                Preview not loading? Some sites block embedding &mdash;
+                <a id="fallback-link" href="https://rpscruz.github.io/tcb-cchd-rounds/" target="_blank" rel="noopener noreferrer">
+                    open directly in a new tab &nearr;
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+    <script>
+        (function () {
+            const ITEMS = {
+                'tcb-cchd': {
+                    title: 'TCB / CCHD Rounds',
+                    url: 'https://rpscruz.github.io/tcb-cchd-rounds/',
+                    color: 'amber',
+                    credit: 'by rpscruz'
+                },
+                'pedia-monits': {
+                    title: 'Pedia Monits',
+                    url: 'https://rpscruz.github.io/pedia-monits/',
+                    color: 'teal',
+                    credit: 'by rpscruz'
+                },
+                'growth-charter': {
+                    title: 'WHO Growth Charter',
+                    url: 'https://rpscruz.github.io/growth-charter/',
+                    color: 'rose',
+                    credit: 'by rpscruz'
+                }
+            };
+
+            let activeId = 'tcb-cchd';
+            let toastTimer = null;
+
+            const cards = document.querySelectorAll('.gallery-card');
+            const pills = document.querySelectorAll('.top-pill');
+            const selectedDot = document.getElementById('selected-dot');
+            const selectedTitle = document.getElementById('selected-title');
+            const selectedCredit = document.getElementById('selected-credit');
+            const selectedUrl = document.getElementById('selected-url');
+            const openBtn = document.getElementById('open-btn');
+            const fallbackLink = document.getElementById('fallback-link');
+            const copyBtn = document.getElementById('copy-btn');
+            const liveFrame = document.getElementById('live-frame');
+            const toast = document.getElementById('toast');
+
+            // Update active pill, gallery card, toolbar, and iframe URL
+            function selectItem(id) {
+                const item = ITEMS[id];
+                if (!item) return;
+
+                activeId = id;
+
+                cards.forEach(function (card) {
+                    card.classList.toggle('active', card.dataset.card === id);
+                });
+
+                pills.forEach(function (pill) {
+                    pill.classList.toggle('active', pill.dataset.pill === id);
+                });
+
+                selectedDot.className = 'status-dot ' + item.color;
+                selectedTitle.textContent = item.title;
+                selectedCredit.textContent = item.credit;
+                selectedUrl.textContent = item.url;
+
+                openBtn.href = item.url;
+                openBtn.className = 'btn-primary ' + item.color;
+                fallbackLink.href = item.url;
+
+                liveFrame.src = item.url;
+            }
+
+            // Copy active URL using textarea fallback for iframe compatibility
+            function copyUrl(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    toast.classList.add('visible');
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.classList.remove('visible');
+                    }, 1800);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    selectItem(card.dataset.card);
+                });
+            });
+
+            copyBtn.addEventListener('click', function () {
+                copyUrl(ITEMS[activeId].url);
+            });
+        })();
+    </script>
+</body>
+</html>
