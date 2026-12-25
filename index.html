@@ -36,6 +36,13 @@
             --rose-200: #fce7f3;
             --rose-ring: rgba(244, 114, 182, 0.28);
 
+            /* Fluids Calculator - Warm Amber/Orange */
+            --orange-500: #d97706;
+            --orange-600: #b45309;
+            --orange-700: #92400e;
+            --orange-200: #fde68a;
+            --orange-ring: rgba(217, 119, 6, 0.26);
+
             --radius-sm: 6px;
             --radius-md: 12px;
             --radius-lg: 16px;
@@ -151,13 +158,19 @@
             box-shadow: 0 0 0 3px var(--rose-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
         }
 
-        /* Compact 3-Column Gallery Grid */
+        .pill-orange { background-color: var(--orange-500); }
+        .pill-orange:hover { background-color: var(--orange-600); }
+        .pill-orange.active {
+            box-shadow: 0 0 0 3px var(--orange-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Compact 4-Column Gallery Grid */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
             width: 100%;
-            max-width: 720px;
+            max-width: 920px;
             margin: 0 auto;
         }
 
@@ -198,6 +211,11 @@
             box-shadow: 0 0 0 4px var(--rose-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
         }
 
+        .card-orange { border-color: var(--orange-500); }
+        .card-orange.active {
+            box-shadow: 0 0 0 4px var(--orange-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
         .card-banner {
             color: #ffffff;
             padding: 6px 8px;
@@ -210,6 +228,7 @@
         .banner-amber { background-color: var(--amber-500); }
         .banner-teal { background-color: var(--teal-500); }
         .banner-rose { background-color: var(--rose-500); }
+        .banner-orange { background-color: var(--orange-500); }
 
         .card-body {
             padding: 10px 12px 9px;
@@ -240,12 +259,21 @@
         .schem-bar.short { width: 76%; }
         .schem-bar.amber { background-color: var(--amber-200); }
         .schem-bar.teal { background-color: var(--teal-200); }
+        .schem-bar.orange { background-color: var(--orange-200); }
 
         .schem-btn-amber {
             height: 11px;
             width: 60px;
             border-radius: 3px;
             background-color: var(--amber-500);
+            margin-top: 2px;
+        }
+
+        .schem-btn-orange {
+            height: 11px;
+            width: 60px;
+            border-radius: 3px;
+            background-color: var(--orange-500);
             margin-top: 2px;
         }
 
@@ -341,7 +369,7 @@
         .status-dot.amber { background-color: var(--amber-500); }
         .status-dot.teal { background-color: var(--teal-500); }
         .status-dot.rose { background-color: var(--rose-500); }
-
+        .status-dot.orange { background-color: var(--orange-500); }
         .preview-title {
             font-size: 14px;
             font-weight: 700;
@@ -416,6 +444,9 @@
         .btn-primary.rose { background-color: var(--rose-600); }
         .btn-primary.rose:hover { background-color: var(--rose-700); }
 
+        .btn-primary.orange { background-color: var(--orange-600); }
+        .btn-primary.orange:hover { background-color: var(--orange-700); }
+
         .preview-frame {
             width: 100%;
             height: 62vh;
@@ -468,7 +499,12 @@
         }
 
         /* Responsive Adjustments */
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 520px) {
             .gallery-grid {
                 grid-template-columns: 1fr;
             }
@@ -488,7 +524,7 @@
         <!-- 1. Centered Title & Dot-Separated Subtitle -->
         <header class="page-header">
             <h1>Pedia Tools and Calculators</h1>
-            <p>TCB / CCHD Rounds &middot; Pedia Monits &middot; WHO Growth Charter</p>
+            <p>TCB / CCHD Rounds &middot; Pedia Monits &middot; WHO Growth Charter &middot; Fluids Calculator</p>
         </header>
 
         <!-- 2. Compact Rounded Pill Bar (Direct Links) -->
@@ -503,9 +539,12 @@
             <a href="https://rpscruz.github.io/growth-charter/" target="_blank" rel="noopener noreferrer" data-pill="growth-charter" class="top-pill pill-rose">
                 growth-charter
             </a>
+            <a href="https://rpscruz.github.io/fluids-calculator/" target="_blank" rel="noopener noreferrer" data-pill="fluids-calc" class="top-pill pill-orange">
+                fluids-calculator
+            </a>
         </nav>
 
-        <!-- 3. Compact 3-Column Color-Coded Gallery -->
+        <!-- 3. Compact 4-Column Color-Coded Gallery -->
         <section aria-label="Tools Gallery" class="gallery-grid">
 
             <!-- Card 1: TCB / CCHD Rounds (Amber) -->
@@ -546,6 +585,20 @@
                         <div class="chart-col tall" style="height: 26px;"></div>
                     </div>
                     <span class="card-slug">growth-charter/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 4: Fluids Calculator (Orange) -->
+            <button type="button" data-card="fluids-calc" class="gallery-card card-orange">
+                <div class="card-banner banner-orange">Fluids Calculator</div>
+                <div class="card-body">
+                    <div class="schematic-form" aria-hidden="true">
+                        <div class="schem-bar orange"></div>
+                        <div class="schem-bar short"></div>
+                        <div class="schem-btn-orange"></div>
+                    </div>
+                    <span class="card-slug">fluids-calculator/</span>
                     <span class="card-credit">by rpscruz</span>
                 </div>
             </button>
@@ -610,6 +663,12 @@
                     title: 'WHO Growth Charter',
                     url: 'https://rpscruz.github.io/growth-charter/',
                     color: 'rose',
+                    credit: 'by rpscruz'
+                },
+                'fluids-calc': {
+                    title: 'Fluids Calculator',
+                    url: 'https://rpscruz.github.io/fluids-calculator/',
+                    color: 'orange',
                     credit: 'by rpscruz'
                 }
             };
